@@ -40,7 +40,7 @@ flowchart LR
 | Volatility | Recent 10-day swings larger than usual | -1 / 0 |
 | Gap absorption (our own) | An opening gap reversed during the day | +1 / -1 / 0 |
 
-Factors score 0 while there is not yet enough history.
+Until every indicator has enough history, the day is marked NOT_READY and no decision is made.
 
 **Risk rules:** 0.15% cost per side, 5% stop loss, 2% planned risk per trade (half size when
 volatile), no new trades after a 2% month, and a halt after a 10% loss of starting capital.
@@ -88,9 +88,7 @@ python dashboard.py            # creates report.html and factor_comparison.csv
 python compare_factors.py      # training-only indicator comparison
 python -m unittest -v test_dashboard.py test_compare_factors.py
 ```
-
-The cleaned data is included, so no download is needed. `check_data.py` rewrites
-`data/INFY_clean.csv` from `data/INFY.csv`, so it is not needed to run the project.
+The cleaned data is included, so no download is needed. Source: Yahoo Finance via yfinance, for educational use. check_data.py rewrites data/INFY_clean.csv from data/INFY.csv, so it is not needed to run the project.
 
 ![Holdout results](docs/images/holdout.png)
 
